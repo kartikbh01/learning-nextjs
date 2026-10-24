@@ -2,14 +2,15 @@
 
 import { useDebouncedCallback } from "use-debounce";
 import ComponentLabel from "../../components/label";
-import { useSearchParams, usePathname, useRouter } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
+import { use } from "react";
 
-export default function SearchBar() {
-  const searchParams = useSearchParams(); // A client component hook that lets you read the current URL's search parameters
+export default function SearchBar(props) {
+  const searchParams = use(props.searchParams); // A client component hook that lets you read the current URL's search parameters
   const pathname = usePathname(); // A client component hook that lets you read the current URL's pathname (returns /dashboard when on /dashboard?q="something"&sort="something")
   const { replace } = useRouter(); // Allows you to programmatically change routes inside Client components
 
-  const search = searchParams.get("query");
+  const search = searchParams.query;
 
   const handleSearch = useDebouncedCallback((searchTerm) => {
     console.log(searchTerm)
@@ -23,6 +24,10 @@ export default function SearchBar() {
     } else {
       params.delete("query");
     }
+
+    // Reset pagination whenever a new search is performed
+    params.set("page", "1");
+
     replace(`${pathname}?${params.toString()}`); // params.toString() translates the input into url-friendly format
   }, 500);
 

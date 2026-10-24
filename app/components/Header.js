@@ -9,15 +9,18 @@ const links = [
   { name: "Products", href: "/products" },
   { name: "Login", href: "/login" },
   { name: "Register", href: "/register" },
-  { name: "Docs", href: "/docs/anything1/anything2/anything3" },
-  { name: "Docs2", href: "/docs2" },
+  { name: "catch-all", href: "/docs/anything1/anything2/anything3" },
+  { name: "optional-catch-all", href: "/docs2" },
+  { name: "error-handling", href: "/errror" },
+  { name: "Parellel routes", href: "/complex-dashboard" },
+
 ];
 
 function isLinkActive(pathname, href) {
   if (href === "/") {
     return pathname === "/";
   }
-  return pathname === href || pathname.startsWith(`${href}`);
+  return pathname === href || pathname.startsWith(`${href}/`);
 }
 
 export default function Navbar() {

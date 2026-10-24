@@ -1,8 +1,11 @@
 import { notFound } from "next/navigation";
 import Image from "next/image";
 import ComponentLabel from "../../components/label";
+import BuyNow from "./buyNow";
 
 export const generateMetadata = async ({ params }) => {
+  // throw new Error("random error") //error.js is rendered while other parts of the UI remain unaffected.
+
   const id = (await params).productId
   return {
     title: "product-" + id
@@ -104,11 +107,7 @@ export default async function Product({ params }) {
           </div>
 
           {/* Buttons */}
-          <div className="flex gap-3">
-            {/* <button className="flex-1 rounded-lg bg-black px-5 py-3 text-white hover:bg-gray-800">
-              Add to cart
-            </button> */}
-          </div>
+          <BuyNow />
 
           {/* Additional information */}
           <div className="space-y-3 border-t pt-5 text-sm">
