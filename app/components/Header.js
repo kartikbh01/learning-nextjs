@@ -13,7 +13,7 @@ const links = [
   { name: "optional-catch-all", href: "/docs2" },
   { name: "error-handling", href: "/errror" },
   { name: "Parellel routes", href: "/complex-dashboard" },
-
+  { name: "Intercepting routes", href: "/gallery" },
 ];
 
 function isLinkActive(pathname, href) {

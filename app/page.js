@@ -5,7 +5,7 @@ export default function Home() {
     <div className="mx-auto">
       <ComponentLabel text={"/page.js (home page) "} />
       <div className="">
-        
+
       </div>
     </div>
   );
