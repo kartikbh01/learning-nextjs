@@ -14,6 +14,7 @@ const links = [
   { name: "error-handling", href: "/errror" },
   { name: "Parellel routes", href: "/complex-dashboard" },
   { name: "Intercepting routes", href: "/gallery" },
+  { name: "Streaming", href: "/streaming" },
 ];
 
 function isLinkActive(pathname, href) {
