@@ -15,6 +15,7 @@ const links = [
   { name: "Parellel routes", href: "/complex-dashboard" },
   { name: "Intercepting routes", href: "/gallery" },
   { name: "Streaming", href: "/streaming" },
+  { name: "component composition", href: "/interleaving" },
 ];
 
 function isLinkActive(pathname, href) {
